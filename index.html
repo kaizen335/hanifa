@@ -17,6 +17,7 @@
       <a href="#" class="logo">HANIFA <span>2027</span></a>
       <nav class="nav-links" id="nav-links">
         <a href="#why-hanifa">Why Hanifa</a>
+        <a href="#media">Media</a>
         <a href="#track-record">Track Record</a>
         <a href="#manifesto">Vision</a>
         <a href="#join" class="btn btn-sm">Join the Movement</a>
@@ -40,14 +41,29 @@
         </p>
         <div class="hero-actions">
           <a href="#join" class="btn btn-primary">Volunteer &amp; Support</a>
-          <a href="#track-record" class="btn btn-outline">See the Receipts</a>
+          <a href="#media" class="btn btn-outline">Watch Her Story</a>
         </div>
         <div class="hero-meta">
           <span><strong>Rooted in:</strong> Korogocho, Nairobi</span>
           <span><strong>Background:</strong> Journalism &amp; Human Rights</span>
         </div>
       </div>
-      <div class="hero-card">
+
+      <div class="hero-media">
+        <div class="hero-image-wrapper">
+          <img
+            src="https://img.youtube.com/vi/beHDcX-RS9w/hqdefault.jpg"
+            alt="Hanifa Adan speaking in her NTV Kenya activism interview"
+            class="hero-img"
+          />
+          <button
+            class="play-btn"
+            data-video-id="beHDcX-RS9w"
+            aria-label="Play Hanifa Adan activism interview"
+          >
+            &#9658;
+          </button>
+        </div>
         <div class="quote-box">
           <p class="quote-text">
             "We have spent years being told to wait our turn, seek permission and understand our place. I think we have understood enough."
@@ -105,8 +121,56 @@
     </div>
   </section>
 
+  <!-- Media & Videos Section -->
+  <section id="media" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">In Her Own Words</span>
+        <h2>Public Interviews &amp; Features</h2>
+        <p>Hear directly from Hanifa Adan on activism, inclusive leadership, and the future of Kenya's youth movement.</p>
+      </div>
+      <div class="media-grid">
+        <article class="media-card">
+          <div class="video-thumb" data-video-id="beHDcX-RS9w">
+            <img src="https://img.youtube.com/vi/beHDcX-RS9w/hqdefault.jpg" alt="Hanifa Adan: My activism story" loading="lazy" />
+            <span class="play-overlay">&#9658;</span>
+          </div>
+          <div class="media-body">
+            <span class="media-source">NTV Kenya</span>
+            <h3>Hanifa Adan: My Activism Story</h3>
+            <p>A candid sit-down on what sparked her advocacy, surviving online backlash, and why she refuses to quit.</p>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="video-thumb" data-video-id="KIR1onlypIA">
+            <img src="https://img.youtube.com/vi/KIR1onlypIA/hqdefault.jpg" alt="Hanifa Adan on inclusive leadership and amplifying women's voices" loading="lazy" />
+            <span class="play-overlay">&#9658;</span>
+          </div>
+          <div class="media-body">
+            <span class="media-source">iKNOW Politics</span>
+            <h3>Human Rights Defender &amp; Journalist</h3>
+            <p>Her vision for building supportive communities, amplifying women's voices, and promoting inclusive leadership.</p>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="video-thumb" data-video-id="is2JKF6IXNo">
+            <img src="https://img.youtube.com/vi/is2JKF6IXNo/hqdefault.jpg" alt="Hanifa Adan discussing Gen-Z within social movements" loading="lazy" />
+            <span class="play-overlay">&#9658;</span>
+          </div>
+          <div class="media-body">
+            <span class="media-source">Baraza Series #7</span>
+            <h3>Gen-Z Within Social Movements</h3>
+            <p>In conversation with Prof. Moyo on Harambee community spirit, civic engagement, and youth-led accountability.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Track Record Timeline -->
-  <section id="track-record" class="section section-alt">
+  <section id="track-record" class="section">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Receipts Over Rhetoric</span>
@@ -146,7 +210,7 @@
   </section>
 
   <!-- Manifesto / Vision Section -->
-  <section id="manifesto" class="section">
+  <section id="manifesto" class="section section-alt">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">The 2027 Agenda</span>
@@ -203,6 +267,24 @@
       </form>
     </div>
   </section>
+
+  <!-- Video Modal -->
+  <div class="modal" id="video-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close video">&times;</button>
+      <div class="iframe-wrap">
+        <iframe
+          id="modal-iframe"
+          src=""
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="footer">
