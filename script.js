@@ -57,6 +57,39 @@ if (statsSection) {
   observer.observe(statsSection);
 }
 
+// Video Modal Lightbox
+const videoModal = document.getElementById('video-modal');
+const modalIframe = document.getElementById('modal-iframe');
+const modalClose = document.getElementById('modal-close');
+const modalBackdrop = document.getElementById('modal-backdrop');
+
+const openVideo = (videoId) => {
+  if (!videoModal || !modalIframe) return;
+  modalIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+  videoModal.classList.add('open');
+  videoModal.setAttribute('aria-hidden', 'false');
+};
+
+const closeVideo = () => {
+  if (!videoModal || !modalIframe) return;
+  videoModal.classList.remove('open');
+  videoModal.setAttribute('aria-hidden', 'true');
+  modalIframe.src = '';
+};
+
+document.querySelectorAll('[data-video-id]').forEach((el) => {
+  el.addEventListener('click', () => {
+    const videoId = el.getAttribute('data-video-id');
+    if (videoId) openVideo(videoId);
+  });
+});
+
+if (modalClose) modalClose.addEventListener('click', closeVideo);
+if (modalBackdrop) modalBackdrop.addEventListener('click', closeVideo);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeVideo();
+});
+
 // Pledge Form Handling (Client-side Demo)
 const joinForm = document.getElementById('join-form');
 const formFeedback = document.getElementById('form-feedback');
